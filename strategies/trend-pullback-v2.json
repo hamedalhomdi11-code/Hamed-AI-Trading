@@ -2,8 +2,14 @@
   "schemaVersion": 1,
   "id": "trend-pullback-v2",
   "name": "Trend Pullback V2",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "engine": "trend-pullback-v2",
+  "indicatorIds": [
+    "ema",
+    "adx",
+    "atr",
+    "rsi"
+  ],
   "parameters": {
     "emaFast": 20,
     "emaMedium": 50,
@@ -18,8 +24,6 @@
     "breakoutVolumeRatio": 1.15,
     "stopAtr": 1.5,
     "targetAtr": 2.4,
-    "minRiskReward": 1.6,
-    "confirmationBodyRatio": 0.38,
     "breakoutLookback": 20
   },
   "validation": {
@@ -28,5 +32,5 @@
     "walkForwardRequired": true,
     "paperTradingRequired": true
   },
-  "notes": "إعدادات استراتيجية تجريبية فقط. لا يوجد ادعاء بنسبة نجاح أو ربحية."
+  "notes": "تجريبية فقط ولا يوجد ادعاء بالربحية."
 }

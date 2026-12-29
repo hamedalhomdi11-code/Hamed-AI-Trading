@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "rsi-bollinger-reversal-v1",
+  "name": "RSI Bollinger Reversal V1",
+  "version": "1.0.0",
+  "engine": "rsi-bollinger-reversal-v1",
+  "indicatorIds": [
+    "rsi",
+    "bollinger",
+    "atr"
+  ],
+  "parameters": {
+    "rsiPeriod": 14,
+    "oversold": 30,
+    "overbought": 70,
+    "atrPeriod": 14,
+    "minAtrPct": 0.00035,
+    "maxAtrPct": 0.035,
+    "stopAtr": 1.4,
+    "targetAtr": 2
+  },
+  "validation": {
+    "status": "not-validated",
+    "backtestRequired": true,
+    "walkForwardRequired": true,
+    "paperTradingRequired": true
+  },
+  "notes": "استراتيجية انعكاس تجريبية غير مثبتة."
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "registryVersion": 1,
-  "updatedAt": "2026-12-29T20:00:00+03:00",
+  "registryVersion": 2,
+  "updatedAt": "2026-12-29T21:00:00+03:00",
   "refreshSeconds": 15,
   "source": "github-raw-main",
   "indicators": [
@@ -13,8 +13,8 @@
       "source": "close",
       "defaultPeriod": 20,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "ema",
@@ -24,8 +24,8 @@
       "source": "close",
       "defaultPeriod": 20,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "wma",
@@ -35,8 +35,8 @@
       "source": "close",
       "defaultPeriod": 20,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "rsi",
@@ -46,8 +46,8 @@
       "source": "close",
       "defaultPeriod": 14,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "macd",
@@ -57,8 +57,8 @@
       "source": "close",
       "defaultPeriod": 12,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "atr",
@@ -68,8 +68,8 @@
       "source": "hlc",
       "defaultPeriod": 14,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "adx",
@@ -79,8 +79,8 @@
       "source": "hlc",
       "defaultPeriod": 14,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "bollinger",
@@ -90,8 +90,8 @@
       "source": "close",
       "defaultPeriod": 20,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "stochastic",
@@ -101,8 +101,8 @@
       "source": "hlc",
       "defaultPeriod": 14,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "cci",
@@ -112,8 +112,8 @@
       "source": "hlc",
       "defaultPeriod": 20,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "roc",
@@ -123,8 +123,8 @@
       "source": "close",
       "defaultPeriod": 12,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "obv",
@@ -134,8 +134,8 @@
       "source": "volume",
       "defaultPeriod": 0,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "vwap",
@@ -145,8 +145,8 @@
       "source": "hlc",
       "defaultPeriod": 0,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "mfi",
@@ -156,8 +156,8 @@
       "source": "hlc",
       "defaultPeriod": 14,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     },
     {
       "id": "williams-r",
@@ -167,8 +167,8 @@
       "source": "hlc",
       "defaultPeriod": 14,
       "enabled": true,
-      "displayOnChart": true,
-      "version": "1.0.0"
+      "displayOnChart": false,
+      "version": "1.1.0"
     }
   ]
 }
