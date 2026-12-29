@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "registryVersion": 1,
+  "updatedAt": "2026-12-29T20:00:00+03:00",
+  "refreshSeconds": 15,
+  "source": "github-raw-main",
+  "indicators": [
+    {
+      "id": "sma",
+      "name": "Simple Moving Average",
+      "group": "الاتجاه",
+      "operation": "sma",
+      "source": "close",
+      "defaultPeriod": 20,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "ema",
+      "name": "Exponential Moving Average",
+      "group": "الاتجاه",
+      "operation": "ema",
+      "source": "close",
+      "defaultPeriod": 20,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "wma",
+      "name": "Weighted Moving Average",
+      "group": "الاتجاه",
+      "operation": "wma",
+      "source": "close",
+      "defaultPeriod": 20,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "rsi",
+      "name": "Relative Strength Index",
+      "group": "الزخم",
+      "operation": "rsi",
+      "source": "close",
+      "defaultPeriod": 14,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "macd",
+      "name": "MACD",
+      "group": "الزخم",
+      "operation": "macd",
+      "source": "close",
+      "defaultPeriod": 12,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "atr",
+      "name": "Average True Range",
+      "group": "التذبذب",
+      "operation": "atr",
+      "source": "hlc",
+      "defaultPeriod": 14,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "adx",
+      "name": "Average Directional Index",
+      "group": "قوة الاتجاه",
+      "operation": "adx",
+      "source": "hlc",
+      "defaultPeriod": 14,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "bollinger",
+      "name": "Bollinger Bands",
+      "group": "التذبذب",
+      "operation": "bollinger",
+      "source": "close",
+      "defaultPeriod": 20,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "stochastic",
+      "name": "Stochastic Oscillator",
+      "group": "الزخم",
+      "operation": "stochastic",
+      "source": "hlc",
+      "defaultPeriod": 14,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "cci",
+      "name": "Commodity Channel Index",
+      "group": "الزخم",
+      "operation": "cci",
+      "source": "hlc",
+      "defaultPeriod": 20,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "roc",
+      "name": "Rate of Change",
+      "group": "الزخم",
+      "operation": "roc",
+      "source": "close",
+      "defaultPeriod": 12,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "obv",
+      "name": "On Balance Volume",
+      "group": "الحجم",
+      "operation": "obv",
+      "source": "volume",
+      "defaultPeriod": 0,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "vwap",
+      "name": "Volume Weighted Average Price",
+      "group": "الحجم",
+      "operation": "vwap",
+      "source": "hlc",
+      "defaultPeriod": 0,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "mfi",
+      "name": "Money Flow Index",
+      "group": "الحجم",
+      "operation": "mfi",
+      "source": "hlc",
+      "defaultPeriod": 14,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    },
+    {
+      "id": "williams-r",
+      "name": "Williams %R",
+      "group": "الزخم",
+      "operation": "williams-r",
+      "source": "hlc",
+      "defaultPeriod": 14,
+      "enabled": true,
+      "displayOnChart": true,
+      "version": "1.0.0"
+    }
+  ]
+}
