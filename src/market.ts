@@ -80,40 +80,40 @@ function average(values:number[]){
  * Signals use only completed candles. This is a conservative experimental
  * filter, not a claim of positive expectancy or a guaranteed win rate.
  */
-export function signal(cs:Candle[]){
+export function signal(cs:Candle[],params:Record<string,number>={}){
  const closed=cs.slice(0,-1);
  if(closed.length<220)return null;
 
  const closes=closed.map(x=>x.close);
- const e20=ema(closes,20),e50=ema(closes,50),e200=ema(closes,200);
+ const e20=ema(closes,params.emaFast??20),e50=ema(closes,params.emaMedium??50),e200=ema(closes,params.emaSlow??200);
  const lastIndex=closed.length-1;
  const last=closed[lastIndex],prev=closed[lastIndex-1];
- const atr=atrSeries(closed,14)[lastIndex];
+ const atr=atrSeries(closed,params.atrPeriod??14)[lastIndex];
  if(!atr||!Number.isFinite(atr)||last.close<=0)return null;
 
- const momentum=rsi(closes,14);
- const strength=adx(closed,14);
+ const momentum=rsi(closes,params.rsiPeriod??14);
+ const strength=adx(closed,params.adxPeriod??14);
  const atrPct=atr/last.close;
  // Avoid flat markets and extreme volatility where fixed paper fills are fragile.
- if(strength<19||atrPct<0.00035||atrPct>0.035)return null;
+ if(strength<(params.minAdx??19)||atrPct<(params.minAtrPct??0.00035)||atrPct>(params.maxAtrPct??0.035))return null;
 
- const trendUp=e20[lastIndex]>e50[lastIndex]&&e50[lastIndex]>e200[lastIndex]&&e50[lastIndex]>e50[lastIndex-5];
+ const trendUp=e20[lastIndex]>e50[lastIndex]&&e50[lastIndex]>e200[lastIndex]&&e50[lastIndex]>e50[lastIndex-(params.trendSlopeLookback??5)];
  const trendDown=e20[lastIndex]<e50[lastIndex]&&e50[lastIndex]<e200[lastIndex]&&e50[lastIndex]<e50[lastIndex-5];
  if(!trendUp&&!trendDown)return null;
 
- const prior=closed.slice(Math.max(0,lastIndex-20),lastIndex);
- if(prior.length<20)return null;
+ const prior=closed.slice(Math.max(0,lastIndex-(params.breakoutLookback??20)),lastIndex);
+ if(prior.length<(params.breakoutLookback??20))return null;
  const priorHigh=Math.max(...prior.map(x=>x.high));
  const priorLow=Math.min(...prior.map(x=>x.low));
  const priorVolume=average(closed.slice(Math.max(0,lastIndex-20),lastIndex).map(x=>x.volume));
  const volumeRatio=priorVolume>0?last.volume/priorVolume:0;
  const candleRange=Math.max(last.high-last.low,Number.EPSILON);
  const bodyRatio=Math.abs(last.close-last.open)/candleRange;
- const bullishCandle=last.close>last.open&&last.close>prev.high&&bodyRatio>=0.38;
+ const bullishCandle=last.close>last.open&&last.close>prev.high&&bodyRatio>=(params.confirmationBodyRatio??0.38);
  const bearishCandle=last.close<last.open&&last.close<prev.low&&bodyRatio>=0.38;
 
- const pullbackBuy=last.low<=e20[lastIndex]+atr*0.20&&last.close>e20[lastIndex]&&bullishCandle&&momentum>=51&&momentum<=69&&volumeRatio>=0.80;
- const breakoutBuy=last.close>priorHigh&&bullishCandle&&momentum>=55&&momentum<=72&&volumeRatio>=1.15&&last.close-e20[lastIndex]<=atr*2;
+ const pullbackBuy=last.low<=e20[lastIndex]+atr*0.20&&last.close>e20[lastIndex]&&bullishCandle&&momentum>=51&&momentum<=69&&volumeRatio>=(params.pullbackVolumeRatio??0.80);
+ const breakoutBuy=last.close>priorHigh&&bullishCandle&&momentum>=55&&momentum<=72&&volumeRatio>=(params.breakoutVolumeRatio??1.15)&&last.close-e20[lastIndex]<=atr*2;
  const pullbackSell=last.high>=e20[lastIndex]-atr*0.20&&last.close<e20[lastIndex]&&bearishCandle&&momentum>=31&&momentum<=49&&volumeRatio>=0.80;
  const breakoutSell=last.close<priorLow&&bearishCandle&&momentum>=28&&momentum<=45&&volumeRatio>=1.15&&e20[lastIndex]-last.close<=atr*2;
 
@@ -123,8 +123,8 @@ export function signal(cs:Candle[]){
 
  const side=buy?'BUY' as const:'SELL' as const;
  // ATR-sized protective stop and a minimum 1.6R target.
- const stopDistance=atr*1.5;
- const targetDistance=atr*2.4;
+ const stopDistance=atr*(params.stopAtr??1.5);
+ const targetDistance=atr*(params.targetAtr??2.4);
  const setupType=(buy?(breakoutBuy?'breakout':'pullback'):(breakoutSell?'breakout':'pullback'));
  const trendScore=Math.min(12,Math.max(0,(strength-19)*0.65));
  const volumeScore=Math.min(8,Math.max(0,(volumeRatio-0.8)*12));
