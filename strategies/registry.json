@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "registryVersion": 2,
-  "updatedAt": "2026-12-29T20:00:00+03:00",
+  "registryVersion": 3,
+  "updatedAt": "2026-12-29T21:00:00+03:00",
   "refreshSeconds": 15,
   "strategies": [
     {
@@ -22,7 +22,62 @@
         "4h",
         "1d"
       ],
-      "description": "EMA 20/50/200 + ADX + ATR + pullback/breakout. Research only."
+      "indicatorIds": [
+        "ema",
+        "adx",
+        "atr",
+        "rsi"
+      ],
+      "description": "اتجاه + ارتداد/اختراق مع فلترة ADX والحجم."
+    },
+    {
+      "id": "ema-momentum-v1",
+      "name": "EMA Momentum V1",
+      "file": "strategies/ema-momentum-v1.json",
+      "engine": "ema-momentum-v1",
+      "enabled": true,
+      "status": "research",
+      "markets": [
+        "crypto"
+      ],
+      "timeframes": [
+        "1m",
+        "5m",
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ],
+      "indicatorIds": [
+        "ema",
+        "macd",
+        "rsi",
+        "adx"
+      ],
+      "description": "استمرار الزخم مع توافق EMA وMACD."
+    },
+    {
+      "id": "rsi-bollinger-reversal-v1",
+      "name": "RSI Bollinger Reversal V1",
+      "file": "strategies/rsi-bollinger-reversal-v1.json",
+      "engine": "rsi-bollinger-reversal-v1",
+      "enabled": true,
+      "status": "research",
+      "markets": [
+        "crypto"
+      ],
+      "timeframes": [
+        "5m",
+        "15m",
+        "1h",
+        "4h"
+      ],
+      "indicatorIds": [
+        "rsi",
+        "bollinger",
+        "atr"
+      ],
+      "description": "انعكاس تجريبي عند أطراف Bollinger مع تأكيد RSI."
     }
   ]
 }
