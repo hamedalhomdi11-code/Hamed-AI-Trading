@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "registryVersion": 1,
-  "updatedAt": "2026-12-29",
-  "refreshSeconds": 60,
+  "registryVersion": 2,
+  "updatedAt": "2026-12-29T20:00:00+03:00",
+  "refreshSeconds": 15,
   "strategies": [
     {
       "id": "trend-pullback-v2",
@@ -22,7 +22,7 @@
         "4h",
         "1d"
       ],
-      "description": "اتجاه EMA 20/50/200 مع فلتر ADX ودخول pullback أو breakout. استراتيجية بحثية غير مثبتة الربحية."
+      "description": "EMA 20/50/200 + ADX + ATR + pullback/breakout. Research only."
     }
   ]
 }
