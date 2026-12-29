@@ -24,8 +24,6 @@
     "breakoutVolumeRatio": 1.15,
     "stopAtr": 1.5,
     "targetAtr": 2.4,
-    "minRiskReward": 1.6,
-    "confirmationBodyRatio": 0.38,
     "breakoutLookback": 20
   },
   "validation": {
