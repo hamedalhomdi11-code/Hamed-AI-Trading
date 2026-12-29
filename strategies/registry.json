@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "registryVersion": 2,
+  "updatedAt": "2026-12-29T20:00:00+03:00",
+  "refreshSeconds": 15,
+  "strategies": [
+    {
+      "id": "trend-pullback-v2",
+      "name": "Trend Pullback V2",
+      "file": "strategies/trend-pullback-v2.json",
+      "engine": "trend-pullback-v2",
+      "enabled": true,
+      "status": "research",
+      "markets": [
+        "crypto"
+      ],
+      "timeframes": [
+        "1m",
+        "5m",
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ],
+      "description": "EMA 20/50/200 + ADX + ATR + pullback/breakout. Research only."
+    }
+  ]
+}
