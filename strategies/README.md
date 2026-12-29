@@ -1,16 +1,9 @@
-# Strategy Vault
+# Remote strategy registry
 
-This folder is the source of truth for remotely managed strategy definitions.
+The strategy registry is independent from the application bundle and is polled every 15 seconds while the app is open. A change to the registry (add, edit, disable, or delete) appears in the running UI on the next successful poll without a page reload or app redeploy.
 
-## Rules
-- The app reads `registry.json` from the public GitHub raw URL at runtime.
-- Strategy files are versioned JSON, not executable JavaScript. The app must never eval or dynamically execute remote code.
-- Adding a strategy: add its JSON file, add one registry entry, and commit both. Existing app clients can discover it on their next registry refresh; no app rebuild/deploy is needed for a strategy already supported by the installed engine.
-- Removing a strategy: remove its registry entry (and delete its JSON file if it should be permanently removed). The app stops offering it after the next refresh.
-- Changing only parameters in a supported engine: update the strategy JSON and commit.
-- A genuinely new engine or indicator requires a one-time app-engine update. After that, new strategy definitions using that engine can be added remotely.
-- Status values: research, backtest-passed, paper-verified. Never label a strategy profitable based on a single run or in-sample backtest.
-- The app must fail closed: invalid, stale, unsupported, or unavailable strategy definitions cannot open paper positions.
+Strategies are separate JSON files referenced by the registry. Every strategy must identify an engine supported by the trusted application runtime and declare markets, timeframes, status, and validation gates. Unknown engines are displayed as unsupported and must not open paper positions.
 
-## Validation gate
-Before a strategy is promoted, evaluate out-of-sample and walk-forward results with fees, spread/slippage assumptions, sample size, drawdown, profit factor, expectancy, and stability across symbols/timeframes. Continue paper trading before any real-money discussion.
+No remote JavaScript is downloaded or executed. Strategy rule definitions are data only. Adding new parameters/rules supported by an existing declarative engine can be done in JSON; a genuinely new algorithmic primitive requires a reviewed engine update.
+
+Research status is not a performance certification. Backtest, out-of-sample, walk-forward and paper-trading evidence must be recorded before promotion. No strategy is assumed to be profitable, and no win-rate target is promised.
