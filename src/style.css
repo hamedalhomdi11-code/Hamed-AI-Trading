@@ -15,3 +15,6 @@
 .indicator-chips span{font-size:10px;color:#b8c8dc;background:#18263a;border:1px solid #2a3b54;border-radius:7px;padding:6px 8px}
 .registry-footnote{font-size:10px;color:#75859d;margin-top:14px}
 @media(max-width:760px){.registry-grid{grid-template-columns:1fr}}
+
+.strategy-toggle{font:inherit;font-size:10px;padding:6px 10px;border-radius:8px;border:1px solid #3a465a;background:#182338;color:#a9b6c9;cursor:pointer;white-space:nowrap}.strategy-toggle.on{background:#173b3d;border-color:#24635b;color:#48d9b6}.strategy-toggle:disabled{opacity:.45;cursor:not-allowed}.scan-diagnostics{margin:0 0 14px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;font-size:11px}.scan-diagnostics b{font-size:12px}.scan-diagnostics span,.scan-diagnostics small{color:#8291a8}.scan-diagnostics .sell{color:#ff8da0}
+@media(max-width:480px){.registry-item{grid-template-columns:1fr}.strategy-toggle{justify-self:start}}
