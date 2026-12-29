@@ -15,5 +15,6 @@ export async function fetchRegistries():Promise<RegistrySnapshot>{
   read<RemoteRegistry<RemoteIndicator>>('indicators/registry.json',Date.now())
  ]);
  if(!Array.isArray(s.strategies)||!Array.isArray(i.indicators))throw new Error('Invalid remote registry schema');
- const strategies=await Promise.all(s.strategies.map(async item=>{try{return {...item,definition:await read<RemoteStrategy['definition']>(item.file,s.registryVersion)}}catch{return item}}));\n return {strategies,indicators:i.indicators,strategyVersion:s.registryVersion,indicatorVersion:i.registryVersion,fetchedAt:Date.now()};
+ const strategies=await Promise.all(s.strategies.map(async item=>{try{return {...item,definition:await read<RemoteStrategy['definition']>(item.file,s.registryVersion)}}catch{return item}}));
+ return {strategies,indicators:i.indicators,strategyVersion:s.registryVersion,indicatorVersion:i.registryVersion,fetchedAt:Date.now()};
 }
