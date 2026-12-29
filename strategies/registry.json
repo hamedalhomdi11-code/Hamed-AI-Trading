@@ -28,7 +28,7 @@
         "atr",
         "rsi"
       ],
-      "description": "اتجاه + ارتداد/اختراق مع فلترة ADX والحجم."
+      "description": "اتجاه وارتداد/اختراق مع فلترة ADX والحجم."
     },
     {
       "id": "ema-momentum-v1",
@@ -54,7 +54,7 @@
         "rsi",
         "adx"
       ],
-      "description": "استمرار الزخم مع توافق EMA وMACD."
+      "description": "استمرار الزخم بتوافق EMA وMACD وRSI."
     },
     {
       "id": "rsi-bollinger-reversal-v1",
@@ -77,7 +77,7 @@
         "bollinger",
         "atr"
       ],
-      "description": "انعكاس تجريبي عند أطراف Bollinger مع تأكيد RSI."
+      "description": "انعكاس تجريبي عند أطراف Bollinger مع RSI."
     }
   ]
 }
